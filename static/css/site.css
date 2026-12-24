@@ -31,3 +31,7 @@ main button { width: 100%; margin-top: 1.5rem; }
 .skip-link:focus { left: 1rem; top: 1rem; }
 .slots { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
 .slots li { padding: 0.5rem 0.75rem; border: 1px solid #0f766e; border-radius: 6px; }
+.slots a { display: inline-block; min-height: 44px; line-height: 44px; }
+.slots li { padding: 0 0.75rem; }
+.message { padding: 0.75rem; border: 1px solid #0f766e; border-radius: 6px; }
+.message.error { color: #b91c1c; border-color: #b91c1c; }

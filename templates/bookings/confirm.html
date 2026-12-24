@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm booking{% endblock %}
+
+{% block content %}
+  <h1>Confirm booking</h1>
+  <p><strong>{{ start|date:"l, j F Y, h:i A" }}</strong> (30 minutes)</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="start" value="{{ start|date:'c' }}">
+    <button type="submit">Confirm</button>
+  </form>
+  <p><a href="{% url 'available_slots' %}">Choose another time</a></p>
+{% endblock %}

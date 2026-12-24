@@ -1,5 +1,21 @@
+from django.conf import settings
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import (
+    DateTimeRangeField,
+    RangeBoundary,
+    RangeOperators,
+)
 from django.core.exceptions import ValidationError
 from django.db import models
+
+OVERLAP_CONSTRAINT = "appointment_no_overlap"
+
+
+class TsTzRange(models.Func):
+    """PostgreSQL time range, used to detect overlapping appointments."""
+
+    function = "TSTZRANGE"
+    output_field = DateTimeRangeField()
 
 
 class WorkingHours(models.Model):
@@ -53,3 +69,57 @@ class Holiday(models.Model):
 
     def __str__(self):
         return f"{self.date} {self.reason}".strip()
+
+
+class Appointment(models.Model):
+    class Status(models.TextChoices):
+        BOOKED = "booked"
+        CANCELLED = "cancelled"
+
+    patient = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="appointments",
+    )
+    walk_in_name = models.CharField(max_length=150, blank=True)
+    walk_in_phone = models.CharField(max_length=20, blank=True)
+    start_at = models.DateTimeField()
+    end_at = models.DateTimeField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.BOOKED)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    reminder_sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("start_at",)
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end_at__gt=models.F("start_at")),
+                name="appointment_end_after_start",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(patient__isnull=False)
+                | (~models.Q(walk_in_name="") & ~models.Q(walk_in_phone="")),
+                name="appointment_has_a_person",
+                violation_error_message="Choose a patient, or give a name and phone.",
+            ),
+            ExclusionConstraint(
+                name=OVERLAP_CONSTRAINT,
+                expressions=[
+                    (
+                        TsTzRange("start_at", "end_at", RangeBoundary()),
+                        RangeOperators.OVERLAPS,
+                    )
+                ],
+                condition=models.Q(status="booked"),
+                violation_error_message="This time overlaps another appointment.",
+            ),
+        ]
+
+    def __str__(self):
+        who = self.patient or self.walk_in_name
+        return f"{self.start_at:%Y-%m-%d %H:%M} UTC, {who}"

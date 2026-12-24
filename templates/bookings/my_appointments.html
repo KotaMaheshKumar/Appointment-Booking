@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}My appointments{% endblock %}
+
+{% block content %}
+  <h1>My appointments</h1>
+  {% for appointment, cancellable in rows %}
+    <p>
+      <strong>{{ appointment.start_at|date:"l, j F, h:i A" }}</strong><br>
+      {% if cancellable %}
+        <a href="{% url 'cancel_appointment' appointment.pk %}">Cancel</a>
+      {% else %}
+        Too close to the appointment to cancel online.
+      {% endif %}
+    </p>
+  {% empty %}
+    <p>You have no upcoming appointments.</p>
+  {% endfor %}
+  <p><a href="{% url 'available_slots' %}">Book an appointment</a></p>
+{% endblock %}

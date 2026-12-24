@@ -15,7 +15,13 @@
   <h2>{{ day|date:"l, j F" }}</h2>
   {% if slots %}
     <ul class="slots">
-      {% for slot in slots %}<li>{{ slot|time:"h:i A" }}</li>{% endfor %}
+      {% for slot in slots %}
+        <li>
+          <a href="{% url 'confirm_booking' %}?start={{ slot|date:'c'|urlencode }}">
+            {{ slot|time:"h:i A" }}
+          </a>
+        </li>
+      {% endfor %}
     </ul>
   {% else %}
     <p>No free times on this day.</p>
