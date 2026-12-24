@@ -1,0 +1,9 @@
+{% autoescape off %}Hello {{ appointment.patient.full_name }},
+
+This is a reminder of your appointment at {{ clinic_name }}:
+
+{{ appointment.start_at|date:"l, j F Y, h:i A" }}
+
+If you cannot come, please cancel in the app or on the website,
+at least 2 hours before.
+{% endautoescape %}

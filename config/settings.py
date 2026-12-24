@@ -155,3 +155,5 @@ SIMPLE_JWT = {
     # Changing the password logs out every device.
     "CHECK_REVOKE_TOKEN": True,
 }
+
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="clinic@example.com")
