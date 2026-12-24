@@ -3,13 +3,15 @@
 {% block title %}Log in{% endblock %}
 
 {% block content %}
-  <h1>Log in</h1>
-  <form method="post" novalidate>
-    {% csrf_token %}
-    {{ form }}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit">Log in</button>
-  </form>
-  <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
-  <p>New here? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+  <div class="narrow">
+    <h1>Log in</h1>
+    <form class="card" method="post" novalidate>
+      {% csrf_token %}
+      {{ form }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-block" type="submit">Log in</button>
+    </form>
+    <p class="mt-4"><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+    <p class="mt-2">New here? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+  </div>
 {% endblock %}

@@ -6,35 +6,35 @@
   {% include "staff/_nav.html" %}
   <h1>Working hours</h1>
   {% for period in periods %}
-    <form method="post" action="{% url 'delete_hours' period.pk %}" class="row">
+    <form method="post" action="{% url 'delete_hours' period.pk %}" class="item">
       {% csrf_token %}
       <span>{{ period }}</span>
-      <button type="submit">Remove</button>
+      <button class="btn-outline" type="submit">Remove</button>
     </form>
   {% empty %}
-    <p>No working hours yet, so patients see no times.</p>
+    <p class="empty">No working hours yet, so patients see no times.</p>
   {% endfor %}
-  <form method="post" novalidate>
+  <form class="card" method="post" novalidate>
     {% csrf_token %}
     <input type="hidden" name="action" value="hours">
     {{ hours_form }}
-    <button type="submit">Add hours</button>
+    <button class="btn btn-block" type="submit">Add hours</button>
   </form>
 
   <h2>Holidays</h2>
   {% for holiday in holidays %}
-    <form method="post" action="{% url 'delete_holiday' holiday.pk %}" class="row">
+    <form method="post" action="{% url 'delete_holiday' holiday.pk %}" class="item">
       {% csrf_token %}
       <span>{{ holiday.date|date:"D, j F Y" }} {{ holiday.reason }}</span>
-      <button type="submit">Remove</button>
+      <button class="btn-outline" type="submit">Remove</button>
     </form>
   {% empty %}
-    <p>No upcoming holidays.</p>
+    <p class="empty">No upcoming holidays.</p>
   {% endfor %}
-  <form method="post" novalidate>
+  <form class="card" method="post" novalidate>
     {% csrf_token %}
     <input type="hidden" name="action" value="holiday">
     {{ holiday_form }}
-    <button type="submit">Add holiday</button>
+    <button class="btn btn-block" type="submit">Add holiday</button>
   </form>
 {% endblock %}

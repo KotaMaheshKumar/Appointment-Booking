@@ -8,17 +8,17 @@
   <form method="get">
     <label for="date">Date</label>
     <input type="date" id="date" name="date" value="{{ day|date:'Y-m-d' }}" required>
-    <button type="submit">Show free times</button>
+    <button class="btn mt-3" type="submit">Show free times</button>
   </form>
 
   <h2>{{ day|date:"l, j F" }}</h2>
   {% if slots %}
-    <form method="post" novalidate>
+    <form class="card" method="post" novalidate>
       {% csrf_token %}
       {{ form }}
-      <button type="submit">Save</button>
+      <button class="btn btn-block" type="submit">Save</button>
     </form>
   {% else %}
-    <p>No free times on this day.</p>
+    <p class="empty">No free times on this day.</p>
   {% endif %}
 {% endblock %}

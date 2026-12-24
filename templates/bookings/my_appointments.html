@@ -3,18 +3,20 @@
 {% block title %}My appointments{% endblock %}
 
 {% block content %}
-  <h1>My appointments</h1>
-  {% for appointment, cancellable in rows %}
-    <p>
-      <strong>{{ appointment.start_at|date:"l, j F, h:i A" }}</strong><br>
-      {% if cancellable %}
-        <a href="{% url 'cancel_appointment' appointment.pk %}">Cancel</a>
-      {% else %}
-        Too close to the appointment to cancel online.
-      {% endif %}
-    </p>
-  {% empty %}
-    <p>You have no upcoming appointments.</p>
-  {% endfor %}
-  <p><a href="{% url 'available_slots' %}">Book an appointment</a></p>
+  <div class="mx-auto max-w-xl">
+    <h1>My appointments</h1>
+    {% for appointment, cancellable in rows %}
+      <div class="item">
+        <p class="font-semibold">{{ appointment.start_at|date:"l, j F, h:i A" }}</p>
+        {% if cancellable %}
+          <a class="btn-outline" href="{% url 'cancel_appointment' appointment.pk %}">Cancel</a>
+        {% else %}
+          <p class="text-muted text-sm">Too close to the appointment to cancel online.</p>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="empty">You have no upcoming appointments.</p>
+    {% endfor %}
+    <a class="btn mt-4" href="{% url 'available_slots' %}">Book an appointment</a>
+  </div>
 {% endblock %}

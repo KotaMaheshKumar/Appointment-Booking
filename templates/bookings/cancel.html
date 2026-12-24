@@ -1,13 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}Cancel appointment{% endblock %}
+{% block title %}Cancel appointment?{% endblock %}
 
 {% block content %}
-  <h1>Cancel appointment?</h1>
-  <p><strong>{{ appointment.start_at|date:"l, j F, h:i A" }}</strong></p>
-  <form method="post">
-    {% csrf_token %}
-    <button type="submit">Yes, cancel it</button>
-  </form>
-  <p><a href="{% url 'my_appointments' %}">Keep my appointment</a></p>
+  <div class="narrow">
+    <h1>Cancel appointment?</h1>
+    <form class="card" method="post">
+      {% csrf_token %}
+      <p class="font-semibold">{{ appointment.start_at|date:"l, j F, h:i A" }}</p>
+      <button class="btn btn-block" type="submit">Yes, cancel it</button>
+    </form>
+    <p class="mt-4"><a href="{% url 'my_appointments' %}">Keep my appointment</a></p>
+  </div>
 {% endblock %}

@@ -11,7 +11,7 @@
   </p>
   <form method="post">
     {% csrf_token %}
-    <button type="submit">Yes, cancel it</button>
+    <button class="btn" type="submit">Yes, cancel it</button>
   </form>
   <p><a href="{% url 'staff_schedule' %}">Keep it</a></p>
 {% endblock %}

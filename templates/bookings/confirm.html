@@ -3,12 +3,15 @@
 {% block title %}Confirm booking{% endblock %}
 
 {% block content %}
-  <h1>Confirm booking</h1>
-  <p><strong>{{ start|date:"l, j F Y, h:i A" }}</strong> (30 minutes)</p>
-  <form method="post">
-    {% csrf_token %}
-    <input type="hidden" name="start" value="{{ start|date:'c' }}">
-    <button type="submit">Confirm</button>
-  </form>
-  <p><a href="{% url 'available_slots' %}">Choose another time</a></p>
+  <div class="narrow">
+    <h1>Confirm booking</h1>
+    <form class="card" method="post">
+      {% csrf_token %}
+      <p class="text-lg font-semibold">{{ start|date:"l, j F Y, h:i A" }}</p>
+      <p class="text-muted">30-minute appointment</p>
+      <input type="hidden" name="start" value="{{ start|date:'c' }}">
+      <button class="btn btn-block" type="submit">Confirm</button>
+    </form>
+    <p class="mt-4"><a href="{% url 'available_slots' %}">Choose another time</a></p>
+  </div>
 {% endblock %}

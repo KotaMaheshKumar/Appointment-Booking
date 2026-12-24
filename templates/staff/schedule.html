@@ -8,12 +8,12 @@
   <form method="get">
     <label for="date">Date</label>
     <input type="date" id="date" name="date" value="{{ day|date:'Y-m-d' }}" required>
-    <button type="submit">Show</button>
+    <button class="btn mt-3" type="submit">Show</button>
   </form>
 
   {% if holiday_conflicts %}
     <h2>Bookings on holidays</h2>
-    <p class="message error">Contact these patients, then cancel.</p>
+    <p class="alert alert-error">Contact these patients, then cancel.</p>
     <ul>
       {% for item in holiday_conflicts %}
         <li>
@@ -28,13 +28,19 @@
 
   <h2>Appointments</h2>
   {% for item in appointments %}
-    <p>
-      <strong>{{ item.start_at|time:"h:i A" }}</strong>
-      {% firstof item.patient.full_name item.walk_in_name %}<br>
-      {% firstof item.patient.phone item.patient.email item.walk_in_phone %}
-      <a href="{% url 'staff_cancel' item.pk %}">Cancel</a>
-    </p>
+    <div class="item">
+      <div>
+        <p class="font-semibold">
+          {{ item.start_at|time:"h:i A" }}
+          {% firstof item.patient.full_name item.walk_in_name %}
+        </p>
+        <p class="text-muted text-sm">
+          {% firstof item.patient.phone item.patient.email item.walk_in_phone %}
+        </p>
+      </div>
+      <a class="btn-outline" href="{% url 'staff_cancel' item.pk %}">Cancel</a>
+    </div>
   {% empty %}
-    <p>No appointments on this day.</p>
+    <p class="empty">No appointments on this day.</p>
   {% endfor %}
 {% endblock %}

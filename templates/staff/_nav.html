@@ -1,5 +1,10 @@
-<nav aria-label="Staff">
-  <a href="{% url 'staff_schedule' %}">Schedule</a> |
-  <a href="{% url 'staff_new_booking' %}">New booking</a> |
-  <a href="{% url 'staff_hours' %}">Hours and holidays</a>
+{% with current=request.resolver_match.url_name %}
+<nav aria-label="Staff" class="mb-6 flex flex-wrap gap-1 border-b border-gray-200 pb-2">
+  <a class="nav-link" href="{% url 'staff_schedule' %}"
+     {% if current == 'staff_schedule' %}aria-current="page"{% endif %}>Schedule</a>
+  <a class="nav-link" href="{% url 'staff_new_booking' %}"
+     {% if current == 'staff_new_booking' %}aria-current="page"{% endif %}>New booking</a>
+  <a class="nav-link" href="{% url 'staff_hours' %}"
+     {% if current == 'staff_hours' %}aria-current="page"{% endif %}>Hours and holidays</a>
 </nav>
+{% endwith %}

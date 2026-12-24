@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i assets/site.css -o static/css/site.css --minify && node -e \"require('fs').copyFileSync('node_modules/htmx.org/dist/htmx.min.js','static/js/htmx.min.js')\"",
+    "watch": "tailwindcss -i assets/site.css -o static/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "htmx.org": "2.0.11",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -11,6 +11,16 @@ from .services import BookingError, book, busy_times, can_cancel, cancel
 from .slots import booking_window, free_slots, next_available_day
 
 
+def group_by_part_of_day(slots):
+    """Split times into labelled groups, leaving out empty ones."""
+    groups = {"Morning": [], "Afternoon": [], "Evening": []}
+    for slot in slots:
+        hour = timezone.localtime(slot).hour
+        label = "Morning" if hour < 12 else "Afternoon" if hour < 17 else "Evening"
+        groups[label].append(slot)
+    return [(label, times) for label, times in groups.items() if times]
+
+
 @require_GET
 def available_slots(request):
     now = timezone.now()
@@ -29,6 +39,7 @@ def available_slots(request):
         "first_day": first_day,
         "last_day": last_day,
         "slots": slots,
+        "groups": group_by_part_of_day(slots),
         "next_day": next_day,
     }
     return render(request, "bookings/slots.html", context)

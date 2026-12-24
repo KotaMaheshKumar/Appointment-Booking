@@ -1,0 +1,55 @@
+@import "tailwindcss" source(none);
+@source "../templates";
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-surface: #f9fafb;
+  --color-danger: #b91c1c;
+}
+
+@layer base {
+  body { @apply bg-surface text-ink flex min-h-screen flex-col font-sans antialiased; }
+  h1 { @apply mb-4 text-2xl font-bold tracking-tight sm:text-3xl; }
+  h2 { @apply mt-8 mb-3 text-lg font-semibold; }
+  a { @apply text-brand underline underline-offset-2; }
+  :focus-visible { @apply outline-brand outline-3 outline-offset-2; }
+  label { @apply mt-4 mb-1 block font-medium; }
+  input:not([type="hidden"]), select {
+    @apply min-h-11 w-full rounded-lg border border-gray-500 bg-white px-3 py-2;
+  }
+  .helptext, .helptext ul { @apply text-muted mt-1 block list-disc pl-5 text-sm; }
+  .helptext { @apply pl-0; }
+  .errorlist { @apply text-danger mt-1 text-sm font-medium; }
+}
+
+@utility card {
+  @apply rounded-xl border border-gray-200 bg-white p-5 shadow-sm;
+}
+
+@utility btn-outline {
+  @apply border-brand text-brand hover:bg-brand/10 inline-flex min-h-11 cursor-pointer
+    items-center justify-center rounded-lg border bg-white px-4 font-semibold no-underline;
+}
+
+@layer components {
+  .btn {
+    @apply bg-brand hover:bg-brand-dark inline-flex min-h-11 cursor-pointer items-center
+      justify-center rounded-lg px-5 font-semibold text-white no-underline;
+  }
+  .btn-block { @apply mt-6 w-full; }
+  .nav-link {
+    @apply text-ink inline-flex min-h-11 items-center rounded-lg px-3 font-medium
+      no-underline hover:bg-gray-100 aria-[current=page]:text-brand aria-[current=page]:underline;
+  }
+  .narrow { @apply mx-auto w-full max-w-md; }
+  .item { @apply card mb-3 flex flex-wrap items-center justify-between gap-3; }
+  .empty { @apply text-muted rounded-xl border border-dashed border-gray-400 p-6 text-center; }
+  .alert { @apply border-brand mb-4 rounded-lg border-l-4 bg-white p-4 shadow-sm; }
+  .alert-error, .alert.error { @apply border-danger text-danger; }
+  .slot-grid { @apply grid grid-cols-3 gap-2 sm:grid-cols-4; }
+  .slot-grid a { @apply btn-outline w-full px-1; }
+}

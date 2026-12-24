@@ -3,34 +3,49 @@
 {% block title %}Available times{% endblock %}
 
 {% block content %}
-  <h1>Available times</h1>
-  <form method="get">
-    <label for="date">Date</label>
-    <input type="date" id="date" name="date" required
-           value="{{ day|date:'Y-m-d' }}"
-           min="{{ first_day|date:'Y-m-d' }}" max="{{ last_day|date:'Y-m-d' }}">
-    <button type="submit">Show times</button>
-  </form>
+  <div class="mx-auto max-w-xl">
+    <h1>Choose a time</h1>
+    <form class="card flex flex-wrap items-end gap-3" method="get"
+          action="{% url 'available_slots' %}"
+          hx-get="{% url 'available_slots' %}" hx-trigger="submit, change from:#date"
+          hx-target="#results" hx-select="#results" hx-swap="outerHTML"
+          hx-push-url="true">
+      <div class="min-w-48 flex-1">
+        <label class="mt-0" for="date">Date</label>
+        <input type="date" id="date" name="date" required
+               value="{{ day|date:'Y-m-d' }}"
+               min="{{ first_day|date:'Y-m-d' }}" max="{{ last_day|date:'Y-m-d' }}">
+      </div>
+      <button class="btn" type="submit">Show times</button>
+    </form>
 
-  <h2>{{ day|date:"l, j F" }}</h2>
-  {% if slots %}
-    <ul class="slots">
-      {% for slot in slots %}
-        <li>
-          <a href="{% url 'confirm_booking' %}?start={{ slot|date:'c'|urlencode }}">
-            {{ slot|time:"h:i A" }}
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p>No free times on this day.</p>
-    {% if next_day %}
-      <p>
-        <a href="?date={{ next_day|date:'Y-m-d' }}">
-          Next available: {{ next_day|date:"l, j F" }}
-        </a>
-      </p>
-    {% endif %}
-  {% endif %}
+    <div aria-live="polite">
+      <div id="results">
+        <h2>{{ day|date:"l, j F" }}</h2>
+        {% for label, times in groups %}
+          <h3 class="text-muted mt-4 mb-2 font-medium">{{ label }}</h3>
+          <ul class="slot-grid">
+            {% for slot in times %}
+              <li>
+                <a href="{% url 'confirm_booking' %}?start={{ slot|date:'c'|urlencode }}">
+                  {{ slot|time:"h:i A" }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% empty %}
+          <div class="empty">
+            <p>No free times on this day.</p>
+            {% if next_day %}
+              <p class="mt-2">
+                <a href="?date={{ next_day|date:'Y-m-d' }}">
+                  Next available: {{ next_day|date:"l, j F" }}
+                </a>
+              </p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
 {% endblock %}
