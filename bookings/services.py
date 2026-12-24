@@ -35,8 +35,7 @@ def _lost_the_slot(error):
     )
 
 
-def book(*, start_at, patient, now=None):
-    now = now or timezone.now()
+def _create_booking(start_at, now, **details):
     taken = BookingError("That time is no longer available. Please choose another.")
     day = timezone.localdate(start_at)
     if start_at not in free_slots(day, now=now, busy=busy_times(now)):
@@ -44,15 +43,24 @@ def book(*, start_at, patient, now=None):
     try:
         with transaction.atomic():
             return Appointment.objects.create(
-                patient=patient,
-                created_by=patient,
-                start_at=start_at,
-                end_at=start_at + SLOT_LENGTH,
+                start_at=start_at, end_at=start_at + SLOT_LENGTH, **details
             )
     except (IntegrityError, OperationalError) as error:
         if _lost_the_slot(error):
             raise taken from error
         raise
+
+
+def book(*, start_at, patient, now=None):
+    now = now or timezone.now()
+    return _create_booking(start_at, now, patient=patient, created_by=patient)
+
+
+def book_walk_in(*, start_at, name, phone, staff, now=None):
+    now = now or timezone.now()
+    return _create_booking(
+        start_at, now, walk_in_name=name, walk_in_phone=phone, created_by=staff
+    )
 
 
 def can_cancel(appointment, now=None):
@@ -63,8 +71,20 @@ def can_cancel(appointment, now=None):
     )
 
 
-def cancel(appointment, now=None):
-    if not can_cancel(appointment, now):
-        raise BookingError("Appointments can be cancelled up to 2 hours before.")
+def _mark_cancelled(appointment):
     appointment.status = Appointment.Status.CANCELLED
     appointment.save(update_fields=["status"])
+
+
+def cancel(appointment, now=None):
+    """Cancel on behalf of a patient, who must give enough notice."""
+    if not can_cancel(appointment, now):
+        raise BookingError("Appointments can be cancelled up to 2 hours before.")
+    _mark_cancelled(appointment)
+
+
+def cancel_by_staff(appointment):
+    """Staff may cancel at any time, for example when the doctor is away."""
+    if appointment.status != Appointment.Status.BOOKED:
+        raise BookingError("This appointment is already cancelled.")
+    _mark_cancelled(appointment)

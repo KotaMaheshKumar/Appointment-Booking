@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}New booking{% endblock %}
+
+{% block content %}
+  {% include "staff/_nav.html" %}
+  <h1>New booking</h1>
+  <form method="get">
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" value="{{ day|date:'Y-m-d' }}" required>
+    <button type="submit">Show free times</button>
+  </form>
+
+  <h2>{{ day|date:"l, j F" }}</h2>
+  {% if slots %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form }}
+      <button type="submit">Save</button>
+    </form>
+  {% else %}
+    <p>No free times on this day.</p>
+  {% endif %}
+{% endblock %}

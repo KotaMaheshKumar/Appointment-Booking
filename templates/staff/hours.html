@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Hours and holidays{% endblock %}
+
+{% block content %}
+  {% include "staff/_nav.html" %}
+  <h1>Working hours</h1>
+  {% for period in periods %}
+    <form method="post" action="{% url 'delete_hours' period.pk %}" class="row">
+      {% csrf_token %}
+      <span>{{ period }}</span>
+      <button type="submit">Remove</button>
+    </form>
+  {% empty %}
+    <p>No working hours yet, so patients see no times.</p>
+  {% endfor %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="hours">
+    {{ hours_form }}
+    <button type="submit">Add hours</button>
+  </form>
+
+  <h2>Holidays</h2>
+  {% for holiday in holidays %}
+    <form method="post" action="{% url 'delete_holiday' holiday.pk %}" class="row">
+      {% csrf_token %}
+      <span>{{ holiday.date|date:"D, j F Y" }} {{ holiday.reason }}</span>
+      <button type="submit">Remove</button>
+    </form>
+  {% empty %}
+    <p>No upcoming holidays.</p>
+  {% endfor %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="holiday">
+    {{ holiday_form }}
+    <button type="submit">Add holiday</button>
+  </form>
+{% endblock %}

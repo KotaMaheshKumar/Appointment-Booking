@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule{% endblock %}
+
+{% block content %}
+  {% include "staff/_nav.html" %}
+  <h1>{{ day|date:"l, j F" }}</h1>
+  <form method="get">
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" value="{{ day|date:'Y-m-d' }}" required>
+    <button type="submit">Show</button>
+  </form>
+
+  {% if holiday_conflicts %}
+    <h2>Bookings on holidays</h2>
+    <p class="message error">Contact these patients, then cancel.</p>
+    <ul>
+      {% for item in holiday_conflicts %}
+        <li>
+          {{ item.start_at|date:"j F, h:i A" }}:
+          {% firstof item.patient.full_name item.walk_in_name %}
+          {% firstof item.patient.phone item.patient.email item.walk_in_phone %}
+          <a href="{% url 'staff_cancel' item.pk %}">Cancel</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h2>Appointments</h2>
+  {% for item in appointments %}
+    <p>
+      <strong>{{ item.start_at|time:"h:i A" }}</strong>
+      {% firstof item.patient.full_name item.walk_in_name %}<br>
+      {% firstof item.patient.phone item.patient.email item.walk_in_phone %}
+      <a href="{% url 'staff_cancel' item.pk %}">Cancel</a>
+    </p>
+  {% empty %}
+    <p>No appointments on this day.</p>
+  {% endfor %}
+{% endblock %}

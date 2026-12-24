@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel appointment{% endblock %}
+
+{% block content %}
+  {% include "staff/_nav.html" %}
+  <h1>Cancel appointment?</h1>
+  <p>
+    <strong>{{ appointment.start_at|date:"l, j F, h:i A" }}</strong><br>
+    {% firstof appointment.patient.full_name appointment.walk_in_name %}
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, cancel it</button>
+  </form>
+  <p><a href="{% url 'staff_schedule' %}">Keep it</a></p>
+{% endblock %}
