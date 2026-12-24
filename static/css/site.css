@@ -29,3 +29,5 @@ main button { width: 100%; margin-top: 1.5rem; }
 .helptext { display: block; font-size: 0.875rem; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 1rem; top: 1rem; }
+.slots { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+.slots li { padding: 0.5rem 0.75rem; border: 1px solid #0f766e; border-radius: 6px; }

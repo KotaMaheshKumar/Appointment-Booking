@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Available times{% endblock %}
+
+{% block content %}
+  <h1>Available times</h1>
+  <form method="get">
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required
+           value="{{ day|date:'Y-m-d' }}"
+           min="{{ first_day|date:'Y-m-d' }}" max="{{ last_day|date:'Y-m-d' }}">
+    <button type="submit">Show times</button>
+  </form>
+
+  <h2>{{ day|date:"l, j F" }}</h2>
+  {% if slots %}
+    <ul class="slots">
+      {% for slot in slots %}<li>{{ slot|time:"h:i A" }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p>No free times on this day.</p>
+    {% if next_day %}
+      <p>
+        <a href="?date={{ next_day|date:'Y-m-d' }}">
+          Next available: {{ next_day|date:"l, j F" }}
+        </a>
+      </p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

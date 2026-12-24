@@ -3,8 +3,9 @@
 {% block content %}
   <h1>Book your appointment</h1>
   {% if user.is_authenticated %}
-    <p>Welcome, {{ user.get_short_name }}. Booking opens soon.</p>
+    <p>Welcome, {{ user.get_short_name }}.</p>
   {% else %}
     <p><a href="{% url 'register' %}">Create an account</a> to get started.</p>
   {% endif %}
+  <p><a href="{% url 'available_slots' %}">See available times</a></p>
 {% endblock %}
