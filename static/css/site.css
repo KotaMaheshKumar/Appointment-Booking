@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+  color: #111827;
+  background: #f9fafb;
+}
+header, main { max-width: 26rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+a { color: #0f766e; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input { width: 100%; min-height: 44px; padding: 0.5rem; font: inherit; }
+button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #0f766e;
+  font: inherit;
+  cursor: pointer;
+}
+main button { width: 100%; margin-top: 1.5rem; }
+.errorlist { color: #b91c1c; padding-left: 1rem; }
+.helptext { display: block; font-size: 0.875rem; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; }
