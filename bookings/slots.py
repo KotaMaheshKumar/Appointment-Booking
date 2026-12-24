@@ -45,6 +45,8 @@ def next_available_day(after, *, now=None, busy=()):
     """Return the first later day with a free slot, or None."""
     now = now or timezone.now()
     _, last_day = booking_window(now)
+    if after >= last_day:
+        return None
     day = after + timedelta(days=1)
     while day <= last_day:
         if free_slots(day, now=now, busy=busy):
