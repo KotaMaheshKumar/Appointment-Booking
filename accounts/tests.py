@@ -20,12 +20,18 @@ def test_email_is_stored_in_lowercase(patient):
     assert patient.email == "asha@example.com"
 
 
-def test_login_ignores_email_case(patient):
-    assert authenticate(username="ASHA@example.com", password=PASSWORD) == patient
+def test_login_ignores_email_case(patient, rf):
+    request = rf.post("/")
+
+    assert (
+        authenticate(request, username="ASHA@example.com", password=PASSWORD) == patient
+    )
 
 
-def test_wrong_password_is_refused(patient):
-    assert authenticate(username=patient.email, password="wrong") is None
+def test_wrong_password_is_refused(patient, rf):
+    request = rf.post("/")
+
+    assert authenticate(request, username=patient.email, password="wrong") is None
 
 
 def test_email_is_required():
