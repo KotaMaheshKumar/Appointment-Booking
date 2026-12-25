@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home{% endblock %} | {{ clinic_name }}</title>
+    <meta name="description"
+        content="{% block description %}Book a doctor's appointment online at {{ clinic_name }}. See free times and cancel up to 2 hours before.{% endblock %}">
   <link rel="icon" href="data:,">
   <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
