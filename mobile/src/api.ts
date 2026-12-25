@@ -35,7 +35,7 @@ async function send(path: string, body?: object, token?: string) {
     throw new ApiError('Set EXPO_PUBLIC_API_URL in mobile/.env and restart.', 0);
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
+  const timer = setTimeout(() => controller.abort(), 70000);
   try {
     return await fetch(`${BASE_URL}${path}`, {
       method: body ? 'POST' : 'GET',
